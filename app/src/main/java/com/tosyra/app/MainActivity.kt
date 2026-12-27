@@ -23,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -60,6 +61,14 @@ private fun TosyraHome() {
 
     val minerCost = 100 + regularMiners * 75
     val superMinerCost = 500 + superMiners * 250
+    val coinsPerMinute = regularMiners * 60 + superMiners * 360
+
+    LaunchedEffect(mining) {
+        while (mining) {
+            delay(5000)
+            campCoins += regularMiners * 5 + superMiners * 30
+        }
+    }
 
     Surface(modifier = Modifier.fillMaxSize(), color = Night) {
         Column(
@@ -115,6 +124,7 @@ private fun TosyraHome() {
                         Text("CAMP-MÜNZEN", color = Gold, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                         Text("$campCoins", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.Black)
                         Text("Virtuelle Spielwährung · kein BTC", color = Muted, fontSize = 10.sp)
+                        Text("Mining-Ertrag: $coinsPerMinute Münzen/Minute", color = Ice, fontSize = 10.sp)
                     }
                     Column(horizontalAlignment = Alignment.End) {
                         Text("₿  SATOSHI-GUTHABEN", color = Ice, fontWeight = FontWeight.Bold, fontSize = 11.sp)
